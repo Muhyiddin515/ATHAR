@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATHAR Admin Management</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="ATHAR storefront">
+      <img src="assets/athar-logo.jpeg" alt="ATHAR logo">
+      <span>ATHAR Admin</span>
+    </a>
+    <nav class="main-nav" aria-label="Admin navigation">
+      <a href="index.html">Customer website</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="admin-shell standalone-admin" id="admin">
+      <div class="section-heading">
+        <p class="eyebrow">Admin workspace</p>
+        <h2>Manage ATHAR products, offers, discounts, and orders.</h2>
+        <p>Changes are saved in this browser so you can test the business workflow before connecting a backend.</p>
+      </div>
+      <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+        <button class="tab active" type="button" data-admin-tab="products">Products</button>
+        <button class="tab" type="button" data-admin-tab="orders">Orders</button>
+        <button class="tab" type="button" data-admin-tab="offers">Offers</button>
+      </div>
+
+      <div class="admin-panel active" id="admin-products">
+        <form class="admin-form" id="productForm">
+          <input type="hidden" id="productId">
+          <label>Product name<input id="productName" required placeholder="Olive Leaf Soap"></label>
+          <label>Category<input id="productCategory" required placeholder="Soap"></label>
+          <label>Price USD<input id="productPrice" type="number" min="0" step="0.01" required placeholder="12"></label>
+          <label>Stock<input id="productStock" type="number" min="0" step="1" required placeholder="24"></label>
+          <label>Product image<input id="productImage" type="file" accept="image/*"><span class="field-note">When editing, leave empty to keep the current image.</span></label>
+          <label>Ingredients<input id="productIngredients" required placeholder="Olive oil, laurel, rosemary"></label>
+          <label class="wide">Description<textarea id="productDescription" required placeholder="A gentle everyday formula..."></textarea></label>
+          <div class="form-actions wide">
+            <button class="button primary" type="submit">Save product</button>
+            <button class="button ghost" type="button" id="resetProductForm">Clear form</button>
+          </div>
+        </form>
+        <div class="admin-list" id="adminProductList"></div>
+      </div>
+
+      <div class="admin-panel" id="admin-orders">
+        <div class="admin-metrics">
+          <div><strong id="metricOrders">0</strong><span>Orders</span></div>
+          <div><strong id="metricRevenue">$0</strong><span>Revenue</span></div>
+          <div><strong id="metricPending">0</strong><span>Pending</span></div>
+        </div>
+        <div class="order-filter-tools">
+          <label>
+            Orders for one day
+            <input id="orderDayFilter" type="date">
+          </label>
+          <label>
+            Orders for month and year
+            <input id="orderMonthFilter" type="month">
+          </label>
+          <button class="button ghost" type="button" id="clearOrderFilters">Show all orders</button>
+        </div>
+        <div class="admin-list" id="orderList"></div>
+      </div>
+
+      <div class="admin-panel" id="admin-offers">
+        <form class="admin-form compact" id="offerForm">
+          <input type="hidden" id="offerId">
+          <label>Offer title<input id="offerTitle" required placeholder="Weekend Glow"></label>
+          <label>Discount percent<input id="offerDiscount" type="number" min="1" max="90" required placeholder="15"></label>
+          <label>Applies to category<input id="offerCategory" required placeholder="Skin Cream"></label>
+          <label>Code<input id="offerCode" required placeholder="GLOW15"></label>
+          <div class="form-actions wide">
+            <button class="button primary" type="submit">Save offer</button>
+            <button class="button ghost" type="button" id="resetOfferForm">Clear offer</button>
+          </div>
+        </form>
+        <div class="admin-list" id="offerList"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

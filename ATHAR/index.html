@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ATHAR Natural Beauty</title>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="ATHAR home">
+      <img src="assets/athar-logo.jpeg" alt="ATHAR logo">
+      <span>ATHAR</span>
+    </a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#shop">Shop</a>
+      <a href="#rituals">Rituals</a>
+      <a href="#ingredients">Ingredients</a>
+      <a href="#my-orders">My Orders</a>
+    </nav>
+    <button class="cart-button" type="button" id="openCart">Cart <span id="cartCount">0</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home" aria-label="ATHAR natural beauty">
+      <div class="hero-content">
+        <p class="eyebrow">100% natural care</p>
+        <h1>Beauty rituals rooted in pure botanical materials.</h1>
+        <p>Soap, skin creams, hair oils, body oils, and perfumes crafted for clean daily care.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#shop">Shop collection</a>
+          <a class="button secondary" href="#ingredients">Explore ingredients</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="ATHAR values">
+      <div><strong>Plant-based</strong><span>botanical oils and extracts</span></div>
+      <div><strong>Small-batch</strong><span>freshly prepared formulas</span></div>
+      <div><strong>Transparent</strong><span>simple ingredients, clear care</span></div>
+    </section>
+
+    <section class="section" id="shop">
+      <div class="section-heading">
+        <p class="eyebrow">The collection</p>
+        <h2>Natural essentials for skin, hair, and scent.</h2>
+        <p>Choose a category or search by ingredient, ritual, or product name.</p>
+      </div>
+      <div class="shop-tools">
+        <label><span>Search products</span><input type="search" id="searchInput" placeholder="Try argan, soap, perfume"></label>
+        <label><span>Category</span><select id="categoryFilter"><option value="All">All products</option></select></label>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+
+    <section class="rituals" id="rituals">
+      <div class="ritual-copy">
+        <p class="eyebrow">Daily rituals</p>
+        <h2>Clean care from morning wash to evening repair.</h2>
+        <p>Build a routine with handmade soap, hydrating cream, nourishing hair oil, body oil, and a soft natural perfume finish.</p>
+      </div>
+      <div class="ritual-list">
+        <article><span>01</span><h3>Cleanse</h3><p>Start with gentle natural soap for face, hands, and body.</p></article>
+        <article><span>02</span><h3>Nourish</h3><p>Use cream and oils to help soften dry skin and hair ends.</p></article>
+        <article><span>03</span><h3>Finish</h3><p>Add a quiet botanical perfume that stays close to the skin.</p></article>
+      </div>
+    </section>
+
+    <section class="ingredients" id="ingredients">
+      <div class="section-heading">
+        <p class="eyebrow">Natural materials</p>
+        <h2>Botanicals that make the formula feel honest.</h2>
+      </div>
+      <div class="ingredient-grid">
+        <article>
+          <img src="https://images.unsplash.com/photo-1601049541289-9b1b7bbbfe19?auto=format&fit=crop&w=900&q=80" alt="Fresh aloe vera leaves">
+          <h3>Aloe Vera</h3><p>Cooling moisture for calm daily care.</p>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1615484477778-ca3b77940c25?auto=format&fit=crop&w=900&q=80" alt="Natural oil ingredients">
+          <h3>Botanical Oils</h3><p>Softening oils for skin glow and hair shine.</p>
+        </article>
+        <article>
+          <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?auto=format&fit=crop&w=900&q=80" alt="Cosmetic jars and natural flowers">
+          <h3>Floral Extracts</h3><p>Gentle scent and a refined ritual feeling.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section customer-orders" id="my-orders">
+      <div class="section-heading">
+        <p class="eyebrow">Order care</p>
+        <h2>Check, update, or cancel your order.</h2>
+        <p>Use the same phone number you entered at checkout to find your ATHAR orders.</p>
+      </div>
+      <form class="order-search" id="customerOrderSearch">
+        <label>
+          Phone number
+          <input id="lookupPhone" required placeholder="+961 ...">
+        </label>
+        <button class="button primary" type="submit">Find my orders</button>
+      </form>
+      <div class="customer-order-list" id="customerOrderList">
+        <p>Enter your phone number to view your orders.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-panel">
+      <div class="cart-head"><h2>Your ATHAR cart</h2><button type="button" id="closeCart" aria-label="Close cart">Close</button></div>
+      <div id="cartItems" class="cart-items"></div>
+      <form class="checkout-form" id="checkoutForm">
+        <label>Full name<input id="customerName" required placeholder="Your name"></label>
+        <label>Phone<input id="customerPhone" required placeholder="+961 ..."></label>
+        <label>Delivery address<textarea id="customerAddress" required placeholder="City, street, building"></textarea></label>
+        <label>Discount code<input id="discountCode" placeholder="Optional"></label>
+        <div class="cart-total"><span>Total</span><strong id="cartTotal">$0</strong></div>
+        <button class="button primary" type="submit">Place order</button>
+      </form>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <img src="assets/athar-logo.jpeg" alt="ATHAR logo">
+    <div><strong>ATHAR</strong><p>Natural beauty, cosmetics, and personal care since 1990.</p></div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
